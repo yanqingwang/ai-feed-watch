@@ -1,0 +1,53 @@
+# feed-watch 订阅配置
+# enabled: 是否启用；每个源下是自己的参数。浏览器源仅本机可跑（云端自动跳过）。
+settings:
+  # 日报写入的 Obsidian 目录（vault 内绝对路径）
+  vault_notes: /Users/ross/Documents/WK/wk/notes
+
+sources:
+  # ── 海外 AI 信息密度最高的 5 个公开源（HTTP，云端也能跑） ──
+  hn:
+    enabled: true
+    queries: ["AI", "LLM", "agent", "GPT"]
+    min_points: 30
+    days: 3
+    limit: 12
+  github:
+    enabled: true
+    days: 14
+    min_stars: 200
+    limit: 10
+  arxiv:
+    enabled: true
+    categories: [cs.AI, cs.CL, cs.LG]
+    limit: 12
+  huggingface:
+    enabled: true
+    mirror: https://hf-mirror.com
+    limit: 10
+  producthunt:
+    enabled: true
+    limit: 8
+
+  # ── 视频平台 ──
+  youtube:
+    enabled: true          # 本机被墙会自动 skip；云端 runner 可跑
+    limit_per_channel: 5
+    channels:
+      - { id: "UCXUPKJO5MZQN11PqgIvyuvQ", name: "OpenAI" }
+      # 换/加频道：只改 id 与 name
+  bilibili:
+    enabled: true
+    limit_per_user: 5
+    uids: ["2"]
+
+  # ── 登录态平台（本机浏览器，云端跳过） ──
+  x:
+    enabled: true
+    handles: ["OpenAI", "AnthropicAI"]
+  weibo:
+    enabled: false         # 需登录，先关闭
+    uids: []
+  xiaohongshu:
+    enabled: false         # 需登录，先关闭
+    uids: []

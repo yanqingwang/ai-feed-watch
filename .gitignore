@@ -1,0 +1,4 @@
+data/state.db
+data/*.log
+__pycache__/
+*.pyc

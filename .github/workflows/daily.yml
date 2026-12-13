@@ -1,0 +1,35 @@
+name: daily-digest
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # UTC 00:30 = 北京 08:30
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 生成日报
+        env:
+          FEED_WATCH_OUT: reports/${{ github.run_id }}.md
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+        run: python -m watch.main
+      - name: 提交日报
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "chore(digest): $(date -u +%F) 订阅日报"
+          for i in 1 2 3; do git push && break; sleep 5; done
